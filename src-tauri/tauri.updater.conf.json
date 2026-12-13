@@ -6,7 +6,7 @@
   "plugins": {
     "updater": {
       "pubkey": "REPLACE_WITH_THE_CONTENTS_OF_pigeon.key.pub",
-      "endpoints": ["https://github.com/OWNER/REPO/releases/latest/download/latest.json"]
+      "endpoints": ["https://github.com/peritotr/pigeon/releases/latest/download/latest.json"]
     }
   }
 }

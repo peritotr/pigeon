@@ -199,7 +199,7 @@ npm run tauri signer generate -- -w ~/.tauri/pigeon.key
 ```
 
 - `~/.tauri/pigeon.key.pub` içeriğini `src-tauri/tauri.updater.conf.json` → `plugins.updater.pubkey` alanına yazın.
-- Aynı dosyadaki `endpoints` içinde `OWNER/REPO` kısmını GitHub deponuzla değiştirin.
+- `endpoints` zaten `peritotr/pigeon` sürümlerine bakar; bir fork için kendi deponuzla değiştirin.
 - GitHub → Settings → Secrets: `TAURI_SIGNING_PRIVATE_KEY` (özel anahtarın içeriği) ve `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`.
 
 Bu secret tanımlıysa `release.yml` derlemeyi `--features updater --config src-tauri/tauri.updater.conf.json` ile yapar, güncelleme dosyalarını ve `latest.json`'u release'e ekler. Uygulama Settings → Updates'ten yeni sürümü indirip yeniden başlar.

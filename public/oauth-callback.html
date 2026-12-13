@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Signed in · Pigeon</title>
+  </head>
+  <body style="font: 14px -apple-system, system-ui, sans-serif; background: #0f1115; color: #e6e6e6; display: grid; place-items: center; height: 100vh; margin: 0">
+    <p>Sign-in complete. You can close this window.</p>
+    <script>
+      // Hands the authorization response to the app (same origin only), then closes.
+      new BroadcastChannel('api-client-oauth2').postMessage(location.href);
+      history.replaceState(null, '', location.pathname);
+      setTimeout(() => window.close(), 300);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pigeon — the open-source API client</title>
+  <meta name="description" content="Pigeon is a free, open-source API client for REST, GraphQL, WebSocket and gRPC. Desktop, web and CLI. Local-first: no account, no cloud.">
+  <meta name="theme-color" content="#0b0d11">
+  <meta property="og:title" content="Pigeon — the open-source API client">
+  <meta property="og:description" content="REST, GraphQL, WebSocket and gRPC. Desktop, web and CLI. No account, no cloud.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/app-dark.png">
+  <link rel="icon" href="assets/pigeon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/inter-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <a class="brand" href="#top" aria-label="Pigeon home">
+      <img src="assets/pigeon.svg" width="32" height="32" alt="">
+      <span>Pigeon</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#cli">CLI</a>
+      <a href="#git">Team sharing</a>
+      <a href="#download">Download</a>
+    </nav>
+    <a class="btn btn-ghost gh" href="https://github.com/peritotr/pigeon" rel="noopener">
+      <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      <span>GitHub</span>
+    </a>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span> Free &amp; open source · MIT</p>
+        <h1>Your API requests,<br><em>delivered.</em></h1>
+        <p class="lead">Pigeon is an API client for REST, GraphQL, WebSocket and gRPC. Desktop app, web app and CLI. Your collections stay on your machine — no account, no cloud.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#download">Download Pigeon</a>
+          <a class="btn btn-ghost" href="https://github.com/peritotr/pigeon" rel="noopener">Star on GitHub</a>
+        </div>
+      </div>
+
+      <div class="demo" aria-label="Try it: send a request">
+        <div class="flight" aria-hidden="true">
+          <svg class="flight-path" preserveAspectRatio="none"><path id="flightPath" d=""/></svg>
+          <div class="bird" id="bird">
+            <svg viewBox="0 0 64 48" width="64" height="48">
+              <g class="wing-back"><path d="M30 20 C26 6 16 0 6 2 C14 8 20 16 22 24 Z" fill="#93c5fd"/></g>
+              <path d="M8 30 L0 36 L3 28 Z" fill="#dbeafe"/>
+              <path d="M6 29 C8 21 16 17 25 18 C28 12 33 9 38 10 C43 11 46 15 45 20 C44 24 40 26 37 27 C35 34 28 39 19 38 C12 37 7 34 6 29 Z" fill="#fff"/>
+              <path d="M44.5 16.5 L51 18.5 L44.5 20.5 Z" fill="#f59e0b"/>
+              <circle cx="38.5" cy="15.5" r="2" fill="#0b0d11"/>
+              <g class="wing-front"><path d="M30 22 C27 8 18 2 8 3 C15 10 19 18 20 27 Z" fill="#bfdbfe"/></g>
+              <rect class="letter" x="18" y="36" width="12" height="9" rx="1.5" fill="#f59e0b"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="card request">
+          <div class="card-head">
+            <span class="lights"><i></i><i></i><i></i></span>
+            <label class="sr-only" for="demoPick">Example request</label>
+            <select id="demoPick">
+              <option value="rest">REST</option>
+              <option value="graphql">GraphQL</option>
+              <option value="grpc">gRPC</option>
+              <option value="ws">WebSocket</option>
+            </select>
+          </div>
+          <div class="urlbar">
+            <span class="method" id="demoMethod">GET</span>
+            <code class="url" id="demoUrl"></code>
+            <button class="send" id="demoSend" type="button">Send <kbd>⌘↵</kbd></button>
+          </div>
+          <pre class="code body" id="demoBody"></pre>
+        </div>
+
+        <div class="card response" id="demoResponse" aria-live="polite">
+          <div class="card-head">
+            <span class="status" id="demoStatus">waiting</span>
+            <span class="meta" id="demoMeta">Press Send</span>
+          </div>
+          <pre class="code" id="demoOut"><span class="muted">// The response flies back here.</span></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Protocols -->
+    <section class="protocols" aria-label="Supported protocols">
+      <ul>
+        <li style="--c:#22c55e">REST</li>
+        <li style="--c:#e535ab">GraphQL</li>
+        <li style="--c:#14b8a6">WebSocket</li>
+        <li style="--c:#ec4899">Server-Sent Events</li>
+        <li style="--c:#a78bfa">gRPC</li>
+        <li style="--c:#a78bfa">gRPC-Web</li>
+      </ul>
+    </section>
+
+    <!-- Screenshot -->
+    <section class="shot">
+      <div class="window">
+        <div class="window-bar">
+          <span class="lights"><i></i><i></i><i></i></span>
+          <span class="window-title">Pigeon</span>
+          <div class="theme-switch" role="group" aria-label="Screenshot theme">
+            <button type="button" aria-pressed="true" data-theme="dark">Dark</button>
+            <button type="button" aria-pressed="false" data-theme="light">Light</button>
+          </div>
+        </div>
+        <img id="shot" src="assets/app-dark.png" width="1440" height="860" alt="The Pigeon app: a collection tree on the left, a GET request in the middle and a JSON response with passing tests on the right." loading="lazy">
+      </div>
+    </section>
+
+    <!-- Stamps -->
+    <section class="stamps" aria-label="Promises">
+      <div class="stamp"><div><b>No account</b><span>Open it and start sending.</span></div></div>
+      <div class="stamp"><div><b>No cloud</b><span>Data stays on your disk or in your Git repo.</span></div></div>
+      <div class="stamp"><div><b>No telemetry</b><span>Pigeon doesn't phone home.</span></div></div>
+      <div class="stamp"><div><b>No price tag</b><span>MIT licensed. Free forever.</span></div></div>
+    </section>
+
+    <!-- Features -->
+    <section class="features" id="features">
+      <h2>Everything you reach for every day</h2>
+      <p class="section-lead">One app for building, testing and sharing requests — and the same engine in your CI.</p>
+      <div class="grid">
+        <article>
+          <h3>Requests that just work</h3>
+          <p>Params, headers, JSON, forms, multipart and GraphQL bodies. Cookies, redirects, timeouts and proxies handled for you.</p>
+        </article>
+        <article>
+          <h3>Every kind of auth</h3>
+          <p>Bearer, Basic, Digest, API key, OAuth 2.0 with PKCE and AWS Signature v4. Tokens are fetched and refreshed for you.</p>
+        </article>
+        <article>
+          <h3>Variables &amp; secrets</h3>
+          <p>Environments, globals and <code>{{$guid}}</code>-style dynamic values. Secrets live in your OS keychain, not in a file.</p>
+        </article>
+        <article>
+          <h3>Tests without code</h3>
+          <p>Check status, JSON paths, headers and timing with a few clicks. Capture values and pass them to the next request.</p>
+        </article>
+        <article>
+          <h3>Pre-request scripts</h3>
+          <p>Postman-style <code>pm</code> scripts in a sandbox with no network or file access, so imported collections can't misbehave.</p>
+        </article>
+        <article>
+          <h3>gRPC, properly</h3>
+          <p>Unary and all three streaming types, live interactive streams, server reflection, <code>.proto</code> import and gRPC-Web.</p>
+        </article>
+        <article>
+          <h3>Runner &amp; load tests</h3>
+          <p>Run whole collections with CSV or JSON data, export JUnit or HTML reports, and load test with p95 thresholds.</p>
+        </article>
+        <article>
+          <h3>Mock server</h3>
+          <p>Turn saved example responses into a local API in one click, so the front end never waits for the back end.</p>
+        </article>
+        <article>
+          <h3>Bring your work</h3>
+          <p>Import Postman collections and environments, OpenAPI 3 / Swagger 2 and cURL. Export back to Postman any time.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CLI -->
+    <section class="split" id="cli">
+      <div>
+        <h2>Same pigeon, in your pipeline</h2>
+        <p class="section-lead">The <code>pigeon</code> CLI runs your collections with exactly the code the app uses: tests, captures, scripts, data files and reports. Exit code 1 when something fails.</p>
+        <ul class="checks">
+          <li>JUnit XML and HTML reports for CI</li>
+          <li>Load tests that fail the build on slow p95</li>
+          <li>A mock server for your integration tests</li>
+          <li>Secrets from <code>PIGEON_VAR_*</code>, never on the command line</li>
+        </ul>
+      </div>
+      <div class="terminal" aria-label="CLI example">
+        <div class="window-bar"><span class="lights"><i></i><i></i><i></i></span><span class="window-title">~/shop-api</span></div>
+        <pre id="term"><span class="prompt">$</span> pigeon run ./api -e staging.env.json --junit results.xml
+  <span class="ok">✓</span> Auth / Get token          <span class="dim">200 · 84 ms</span>
+  <span class="ok">✓</span> Orders / Create order     <span class="dim">201 · 112 ms · 3/3 tests</span>
+  <span class="ok">✓</span> Orders / List orders      <span class="dim">200 · 47 ms · 2/2 tests</span>
+  <span class="ok">✓</span> Health                    <span class="dim">200 · 9 ms</span>
+  <b>4 passed</b> <span class="dim">· 0 failed · 252 ms</span>
+
+<span class="prompt">$</span> pigeon load ./api -r "Orders/List" -u 20 --p95 300
+  <span class="dim">requests</span> 9 418   <span class="dim">rps</span> 313.9   <span class="dim">errors</span> 0.0%
+  <span class="dim">p50</span> 41 ms   <span class="dim">p95</span> 88 ms   <span class="dim">p99</span> 131 ms
+  <span class="ok">Passed</span> <span class="dim">· p95 88 ms ≤ 300 ms</span></pre>
+      </div>
+    </section>
+
+    <!-- Git -->
+    <section class="split reverse" id="git">
+      <div>
+        <h2>Share collections the way you share code</h2>
+        <p class="section-lead">Save a collection to a folder and Pigeon writes one tidy JSON file per request. Commit it, open a pull request, review the diff. When a teammate pulls changes, the app picks them up instantly.</p>
+        <ul class="checks">
+          <li>No server, no seats, no sync bill</li>
+          <li>Readable, stable files — clean diffs, easy merges</li>
+          <li>Secrets are never written to the folder</li>
+        </ul>
+      </div>
+      <div class="files" aria-label="Example workspace folder">
+        <div class="tree">
+          <p class="tree-root">shop-api/</p>
+          <p>collection.json</p>
+          <p class="dir">orders/</p>
+          <p class="in">_folder.json</p>
+          <p class="in hl">create-order.request.json</p>
+          <p class="in">list-orders.request.json</p>
+          <p class="dir">environments/</p>
+          <p class="in">staging.env.json</p>
+        </div>
+        <pre class="diff"><span class="dim">orders/create-order.request.json</span>
+   "method": "POST",
+<span class="del">-  "url": "{{base}}/v1/orders",</span>
+<span class="add">+  "url": "{{base}}/v2/orders",</span>
+   "tests": [
+<span class="add">+    { "status": 201 },</span></pre>
+      </div>
+    </section>
+
+    <!-- Download -->
+    <section class="download" id="download">
+      <div class="postmark" aria-hidden="true">PIGEON<br>POST<br><small>MIT</small></div>
+      <h2>Get Pigeon</h2>
+      <p class="section-lead">Free for everyone, on every platform.</p>
+      <div class="platforms">
+        <a class="platform" href="https://github.com/peritotr/pigeon/releases/latest" rel="noopener">
+          <b>macOS</b><span>Apple Silicon &amp; Intel · .dmg</span>
+        </a>
+        <a class="platform" href="https://github.com/peritotr/pigeon/releases/latest" rel="noopener">
+          <b>Windows</b><span>.msi · .exe</span>
+        </a>
+        <a class="platform" href="https://github.com/peritotr/pigeon/releases/latest" rel="noopener">
+          <b>Linux</b><span>.AppImage · .deb</span>
+        </a>
+      </div>
+      <div class="alt">
+        <div>
+          <h3>Web app with Docker</h3>
+          <pre class="snippet"><code>docker build -t pigeon-web .
+docker run --rm -p 127.0.0.1:8787:8787 pigeon-web</code></pre>
+        </div>
+        <div>
+          <h3>Build from source</h3>
+          <pre class="snippet"><code>git clone https://github.com/peritotr/pigeon
+cd pigeon &amp;&amp; npm install &amp;&amp; npm run dev:desktop</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="brand"><img src="assets/pigeon.svg" width="24" height="24" alt=""><span>Pigeon</span></div>
+    <p>MIT licensed · Made by its contributors</p>
+    <nav aria-label="Footer">
+      <a href="https://github.com/peritotr/pigeon" rel="noopener">GitHub</a>
+      <a href="https://github.com/peritotr/pigeon/issues" rel="noopener">Issues</a>
+      <a href="https://github.com/peritotr/pigeon/blob/main/CONTRIBUTING.md" rel="noopener">Contribute</a>
+      <a href="https://github.com/peritotr/pigeon/blob/main/docs/README.tr.md" rel="noopener">Türkçe</a>
+    </nav>
+  </footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>

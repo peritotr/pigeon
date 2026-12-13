@@ -5,8 +5,10 @@
   },
   "plugins": {
     "updater": {
-      "pubkey": "REPLACE_WITH_THE_CONTENTS_OF_pigeon.key.pub",
-      "endpoints": ["https://github.com/peritotr/pigeon/releases/latest/download/latest.json"]
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDZENTc5MDIzMEJGNTlBNjMKUldSam12VUxJNUJYYlZrbkZMcFYzaWFIZCsyeUZBa214ak9XbTZxQWRQOHJabzRSa2k1bUFQUDYK",
+      "endpoints": [
+        "https://github.com/peritotr/pigeon/releases/latest/download/latest.json"
+      ]
     }
   }
 }

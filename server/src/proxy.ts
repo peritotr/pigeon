@@ -6,7 +6,7 @@ import type { ErrorCode, ErrorKind, ErrorPayload, HttpMethod, HttpRequestPayload
 
 const METHODS: HttpMethod[] = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD', 'OPTIONS'];
 const DEFAULT_TIMEOUT_MS = 30_000;
-const DEFAULT_USER_AGENT = 'pigeon/0.1.0';
+const DEFAULT_USER_AGENT = 'pigeon/0.1.1';
 // Hop-by-hop / computed headers fetch must set itself.
 const STRIPPED_HEADERS = new Set(['host', 'content-length', 'connection', 'transfer-encoding', 'keep-alive', 'upgrade']);
 

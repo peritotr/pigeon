@@ -90,6 +90,10 @@ jobs:
           else
             echo "No APPLE_CERTIFICATE secret: building unsigned."
           fi
+      - name: Version number for the release notes
+        id: version
+        shell: bash
+        run: echo "number=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
       - uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -99,7 +103,23 @@ jobs:
         with:
           tagName: ${{ github.ref_name }}
           releaseName: Pigeon ${{ github.ref_name }}
-          releaseBody: See the assets below to download the desktop app.
+          releaseBody: |
+            ## Download
+
+            | System | File |
+            |---|---|
+            | **macOS** (Apple Silicon: M1, M2, M3, M4) | `Pigeon_${{ steps.version.outputs.number }}_aarch64.dmg` |
+            | **macOS** (Intel) | `Pigeon_${{ steps.version.outputs.number }}_x64.dmg` |
+            | **Windows** (64-bit) | `Pigeon_${{ steps.version.outputs.number }}_x64-setup.exe` (installer) or `Pigeon_${{ steps.version.outputs.number }}_x64_en-US.msi` |
+            | **Linux** (Debian, Ubuntu) | `Pigeon_${{ steps.version.outputs.number }}_amd64.deb` |
+            | **Linux** (Fedora, RHEL, openSUSE) | `Pigeon-${{ steps.version.outputs.number }}-1.x86_64.rpm` |
+            | **Linux** (any distribution) | `Pigeon_${{ steps.version.outputs.number }}_amd64.AppImage` |
+
+            Not sure which Mac you have? Apple menu → About This Mac: "Chip: Apple M…" means Apple Silicon, "Processor: Intel…" means Intel.
+
+            The `.app.tar.gz` and `.sig` files are used by the in-app updater; you don't need to download them.
+
+            **First launch:** the apps are not code-signed yet. On macOS, if it says Pigeon can't be opened, go to System Settings → Privacy & Security and click **Open Anyway**. On Windows, if SmartScreen appears, choose **More info → Run anyway**.
           releaseDraft: true
           prerelease: false
           args: ${{ matrix.args }} ${{ steps.updater.outputs.args }}

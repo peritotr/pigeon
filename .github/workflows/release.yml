@@ -119,7 +119,7 @@ jobs:
 
             The `.app.tar.gz` and `.sig` files are used by the in-app updater; you don't need to download them.
 
-            **First launch:** the apps are not code-signed yet. On macOS, if it says Pigeon can't be opened, go to System Settings → Privacy & Security and click **Open Anyway**. On Windows, if SmartScreen appears, choose **More info → Run anyway**.
+            **First launch:** the macOS apps are signed and notarized by Apple. The Windows installers are not code-signed yet: if SmartScreen appears, choose **More info → Run anyway**.
           releaseDraft: true
           prerelease: false
           args: ${{ matrix.args }} ${{ steps.updater.outputs.args }}

@@ -45,9 +45,10 @@
 - **Web**: run it yourself with Docker:
 
   ```bash
-  docker build -t pigeon-web .
-  docker run --rm -p 127.0.0.1:8787:8787 pigeon-web   # http://localhost:8787
+  docker run --rm -p 127.0.0.1:8787:8787 ghcr.io/peritotr/pigeon-web   # http://localhost:8787
   ```
+
+  Or build the image from this repository with `docker build -t pigeon-web .`
 
   The web version sends requests through a small proxy. Keep it on localhost or put authentication in front of it; see [docs/README.tr.md](docs/README.tr.md#web-docker) for `PROXY_TOKEN` and `PROXY_BLOCK_PRIVATE`.
 

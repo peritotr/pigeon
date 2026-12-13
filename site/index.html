@@ -243,14 +243,14 @@
           <b>Windows</b><span>.msi · .exe</span>
         </a>
         <a class="platform" href="https://github.com/peritotr/pigeon/releases/latest" rel="noopener">
-          <b>Linux</b><span>.AppImage · .deb</span>
+          <b>Linux</b><span>.AppImage · .deb · .rpm</span>
         </a>
       </div>
       <div class="alt">
         <div>
           <h3>Web app with Docker</h3>
-          <pre class="snippet"><code>docker build -t pigeon-web .
-docker run --rm -p 127.0.0.1:8787:8787 pigeon-web</code></pre>
+          <pre class="snippet"><code>docker run --rm -p 127.0.0.1:8787:8787 \
+  ghcr.io/peritotr/pigeon-web</code></pre>
         </div>
         <div>
           <h3>Build from source</h3>
